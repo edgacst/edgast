@@ -318,7 +318,9 @@ function renderStatusTable() {
   const statusEmpty = document.getElementById('statusEmpty');
   const statusUpdated = document.getElementById('statusUpdated');
   const isAdmin = isAdminLoggedIn();
-  const projects = getProjects();
+  const projects = [...getProjects()].sort(
+    (a, b) => (Date.parse(b.updatedAt) || 0) - (Date.parse(a.updatedAt) || 0)
+  );
 
   if (projects.length === 0) {
     tbody.innerHTML = '';
@@ -330,13 +332,11 @@ function renderStatusTable() {
 
   statusEmpty?.classList.add('hidden');
 
-  const latestUpdate = projects.reduce((latest, p) => {
-    const date = p.updatedAt || '';
-    return date > latest ? date : latest;
-  }, '');
-
-  if (statusUpdated && latestUpdate) {
-    statusUpdated.textContent = `최종 업데이트: ${formatDateTime(latestUpdate)}`;
+  if (statusUpdated) {
+    const latestUpdate = Date.parse(projects[0].updatedAt);
+    statusUpdated.textContent = Number.isFinite(latestUpdate)
+      ? `최종 업데이트: ${formatDateTime(latestUpdate)}`
+      : '';
   }
 
   tbody.innerHTML = projects.map((p, index) => renderProjectItem(p, isAdmin, projects.length - index)).join('');
@@ -1120,7 +1120,7 @@ async function saveProjectFromForm() {
     showToast(getProjectSaveErrorMessage(err));
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = isEdit ? '수정' : '등록';
+    submitBtn.textContent = idInput.value ? '수정' : '등록';
   }
 }
 

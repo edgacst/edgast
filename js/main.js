@@ -124,7 +124,7 @@ function initStatusPage() {
     }
   });
 
-  loadProjects();
+  loadProjects({ forceRefresh: isAdminLoggedIn() });
 }
 
 function getProjects() {
@@ -801,8 +801,8 @@ function initStatusAdmin() {
       showToast('관리자 로그인되었습니다.');
       clearInquiryCache();
       if (isBoardPage()) loadInquiries({ forceRefresh: true });
+      loadProjects({ forceRefresh: true });
       loadMemberListAdmin();
-      migrateLocalProjectsIfNeeded();
       if (adminPanel) adminPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch {
       showToast('관리자 인증 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');

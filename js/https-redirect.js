@@ -14,7 +14,7 @@
       var style = document.createElement('style');
       style.id = 'page-transition-style';
       style.textContent =
-        '#page-transition-overlay{position:fixed;inset:0;z-index:99999;background:#0f2438;opacity:1;pointer-events:none}';
+        '#page-transition-overlay{position:fixed;inset:0;z-index:99999;background:#101314;opacity:1;pointer-events:none}';
       document.documentElement.appendChild(style);
       var overlay = document.createElement('div');
       overlay.id = 'page-transition-overlay';

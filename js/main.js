@@ -3,9 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAdminPasswordVisibilityToggle();
   initActiveNav();
   initPageTransitions();
-  initHeaderScroll();
   initMobileMenu();
-  initHeroVideo();
   prefetchInquiries();
   prefetchProjects();
   initBoardLinkPrefetch();
@@ -662,8 +660,11 @@ function renderHomePortfolio() {
   const section = document.getElementById('homePortfolio');
   if (!grid) return;
 
+  // 첫 화면에 이미 나온 서비스는 제외
+  const showcaseIds = [...document.querySelectorAll('[data-showcase-id]')].map((el) => el.dataset.showcaseId);
   const projects = getProjects()
     .filter((p) => p.status === 'done' || p.status === 'progress' || p.status === 'review')
+    .filter((p) => !showcaseIds.includes(String(p.id)))
     .slice(0, 3);
 
   if (!projects.length) {
@@ -1302,43 +1303,13 @@ function initPageTransitions() {
   });
 }
 
-function initHeaderScroll() {
-  const header = document.querySelector('.header');
-  if (!header) return;
-
-  const onScroll = () => {
-    header.classList.toggle('header-scrolled', window.scrollY > 10);
-  };
-
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-}
-
-function initHeroVideo() {
-  const video = document.querySelector('.hero-video');
-  if (!video) return;
-
-  const playVideo = () => {
-    const promise = video.play();
-    if (promise?.catch) {
-      promise.catch(() => {});
-    }
-  };
-
-  if (video.readyState >= 2) {
-    playVideo();
-  } else {
-    video.addEventListener('loadeddata', playVideo, { once: true });
-  }
-}
-
 function initMobileMenu() {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
   if (!toggle || !nav) return;
 
   toggle.addEventListener('click', () => {
-    nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
   });
 
   nav.querySelectorAll('.nav-link').forEach(link => {

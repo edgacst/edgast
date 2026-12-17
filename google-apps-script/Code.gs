@@ -121,7 +121,7 @@ function doGet(e) {
     if (action === 'health') {
       return json_({
         success: true,
-        version: 9,
+        version: 10,
         features: ['list', 'projects', 'downloads', 'reply', 'delete', 'project-save', 'project-delete', 'project-upload-image', 'project-upload-attachment', 'member-auth', 'member-download', 'download-admin', 'download-multiple-files', 'download-large-files', 'download-file-delete']
       });
     }
@@ -464,6 +464,10 @@ function handleProjectDelete_(data) {
   }
 
   sheet.deleteRow(row);
+  current.images.map(extractDriveFileId_).filter(Boolean).forEach(function (fileId) {
+    trashDownloadAttachment_({ fileId: fileId });
+  });
+  current.attachments.forEach(trashDownloadAttachment_);
   return json_({ success: true });
 }
 

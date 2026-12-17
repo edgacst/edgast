@@ -100,12 +100,16 @@ test('삭제한 문의는 백업에 한 번만 남고 수식·앞자리 0이 보
   assert.equal(backup[2][5], '=IMPORTXML("x")');
 });
 
-test('업무는 ID가 일치할 때만 삭제한다', () => {
-  const sheet = fakeSheet([['ID', '프로젝트명'], ['1718000000000', 'A'], ['1718000000001', 'B']]);
-  const { post } = setup({ '개발업무': sheet });
+test('업무는 ID가 일치할 때만 삭제하고 첨부도 정리한다', () => {
+  const images = JSON.stringify(['https://lh3.googleusercontent.com/d/img1=w1000']);
+  const files = JSON.stringify([{ fileId: 'doc1', name: 'a.pdf' }]);
+  const sheet = fakeSheet([['ID', '프로젝트명', '이미지', '첨부파일'], ['1718000000000', 'A', images, files], ['1718000000001', 'B', '', '']]);
+  const { post, trashed } = setup({ '개발업무': sheet });
   assert.equal(post({ action: 'project-delete', token: 'secret', row: 2, id: 1718000000001 }).error, 'stale row');
   assert.equal(post({ action: 'project-delete', token: 'secret', row: 2 }).error, 'stale row');
+  assert.deepEqual(trashed, []);
   assert.equal(post({ action: 'project-delete', token: 'secret', row: 2, id: 1718000000000 }).success, true);
+  assert.deepEqual(trashed, ['img1', 'doc1']);
   assert.deepEqual(sheet.rows.map((r) => r[1]), ['프로젝트명', 'B']);
 });
 

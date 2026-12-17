@@ -16,7 +16,6 @@
  */
 
 const SPREADSHEET_ID = '1lJVAmeBNcyaGQDR9wfeNzqUDIY9K4aN3uyWTxph4hiI';
-const LEGACY_ADMIN_TOKEN = '1324';
 const BACKUP_SHEET_NAME = '문의백업';
 const PROJECT_SHEET_NAME = '개발업무';
 const MEMBER_SHEET_NAME = '회원';
@@ -122,7 +121,7 @@ function doGet(e) {
     if (action === 'health') {
       return json_({
         success: true,
-        version: 8,
+        version: 9,
         features: ['list', 'projects', 'downloads', 'reply', 'delete', 'project-save', 'project-delete', 'project-upload-image', 'project-upload-attachment', 'member-auth', 'member-download', 'download-admin', 'download-multiple-files', 'download-large-files', 'download-file-delete']
       });
     }
@@ -458,6 +457,12 @@ function handleProjectDelete_(data) {
     return json_({ success: false, error: 'row not found' });
   }
 
+  const range = sheet.getRange(1, 1, row, sheet.getLastColumn()).getValues();
+  const current = parseProjectRow_(range[row - 1], range[0].map(String), row);
+  if (String(current.id) !== String(data.id)) {
+    return json_({ success: false, error: 'stale row' });
+  }
+
   sheet.deleteRow(row);
   return json_({ success: true });
 }
@@ -526,7 +531,7 @@ function formatDateValue_(value) {
 }
 
 function getAdminToken_() {
-  return String(PropertiesService.getScriptProperties().getProperty('ADMIN_TOKEN') || LEGACY_ADMIN_TOKEN);
+  return String(PropertiesService.getScriptProperties().getProperty('ADMIN_TOKEN') || '');
 }
 
 function isAdminToken_(token) {
@@ -593,8 +598,8 @@ function handleMemberSync_(data) {
   const displayName = String(user.displayName || data.displayName || '').trim();
   const values = [
     String(user.localId),
-    displayName,
-    String(user.email || ''),
+    asText_(displayName),
+    asText_(user.email),
     Boolean(user.emailVerified),
     existingJoinedAt,
     data.loginEvent ? now : (row ? String(sheet.getRange(row, 6).getValue() || '') : '')
@@ -954,7 +959,10 @@ function handleDownloadDelete_(data) {
   const sheet = getDownloadsSheet_();
   const row = findDownloadRowById_(sheet, data.id);
   if (!row) return json_({ success: false, error: '항목을 찾을 수 없습니다.' });
+  const values = sheet.getRange(1, 1, row, sheet.getLastColumn()).getValues();
+  const item = parseDownloadRow_(values[row - 1], values[0].map(String), row);
   sheet.deleteRow(row);
+  item.attachments.forEach(trashDownloadAttachment_);
   return json_({ success: true });
 }
 
@@ -1111,6 +1119,9 @@ function handleReply_(data) {
   }
 
   const sheet = getResponseSheet_();
+  if (!isSameInquiry_(sheet, row, data.date)) {
+    return json_({ success: false, error: 'stale row' });
+  }
   const replyCol = getReplyColumn_(sheet);
   sheet.getRange(row, replyCol).setValue(String(data.reply || '').trim());
   backupInquiries_();
@@ -1133,10 +1144,20 @@ function handleDelete_(data) {
     return json_({ success: false, error: 'row not found' });
   }
 
-  sheet.deleteRow(row);
+  if (!isSameInquiry_(sheet, row, data.date)) {
+    return json_({ success: false, error: 'stale row' });
+  }
+
+  // 삭제 전에 백업해야 마지막 백업 이후 접수된 문의도 남는다
   backupInquiries_();
+  sheet.deleteRow(row);
 
   return json_({ success: true });
+}
+
+function isSameInquiry_(sheet, row, date) {
+  const values = sheet.getRange(1, 1, row, sheet.getLastColumn()).getValues();
+  return parseInquiryRow_(values[row - 1], values[0].map(String), row).date === String(date);
 }
 
 function getResponseSheet_() {
@@ -1234,13 +1255,38 @@ function backupInquiries_() {
     backup = ss.insertSheet(BACKUP_SHEET_NAME);
   }
 
-  backup.clearContents();
-  if (data.length && data[0].length) {
-    backup.getRange(1, 1, data.length, data[0].length).setValues(data);
-    backup.getRange(1, 1, 1, data[0].length).setFontWeight('bold');
+  // 원본에서 삭제된 문의도 백업에는 남긴다
+  const headers = data[0].map(String);
+  const keyOf = function (row, rowHeaders) {
+    const item = parseInquiryRow_(row, rowHeaders, 0);
+    return item.date + '|' + item.email;
+  };
+  const sourceKeys = data.map(function (row) { return keyOf(row, headers); });
+  const previous = backup.getDataRange().getValues();
+  const previousHeaders = previous[0].map(String);
+  const deleted = previous.slice(1).filter(function (row) {
+    return row.join('') && sourceKeys.indexOf(keyOf(row, previousHeaders)) < 0;
+  }).map(function (row) {
+    return headers.map(function (header) {
+      const idx = previousHeaders.indexOf(header);
+      return idx >= 0 ? row[idx] : '';
+    });
+  });
+  const rows = data.concat(deleted).map(function (row) { return row.map(asText_); });
+
+  // 먼저 쓰고 남는 행만 지워, 중간에 실패해도 기존 백업이 비지 않게 한다
+  backup.getRange(1, 1, rows.length, headers.length).setValues(rows);
+  if (previous.length > rows.length) {
+    backup.getRange(rows.length + 1, 1, previous.length - rows.length, previousHeaders.length).clearContent();
   }
+  backup.getRange(1, 1, 1, headers.length).setFontWeight('bold');
 
   backup.setTabColor('#34a853');
+}
+
+// 앞에 '를 붙여 사용자 입력이 시트 수식으로 실행되지 않게 한다 (시트에는 표시되지 않음)
+function asText_(value) {
+  return typeof value === 'string' && value ? "'" + value : value;
 }
 
 function json_(obj) {

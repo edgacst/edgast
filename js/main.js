@@ -1148,6 +1148,10 @@ function startEditProject(id) {
   document.getElementById('adminPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function getRowErrorMessage(err, fallback) {
+  return err?.message === 'stale row' ? '목록이 변경되었습니다. 새로고침 후 다시 시도해 주세요.' : fallback;
+}
+
 async function deleteProject(row) {
   const project = getProjects().find(p => p.row === row);
   if (!project) return;
@@ -1162,7 +1166,8 @@ async function deleteProject(row) {
     const data = await apiPost({
       action: 'project-delete',
       token: getAdminPassword(),
-      row
+      row,
+      id: project.id
     });
 
     if (!data.success) throw new Error(data.error || 'delete failed');
@@ -1170,8 +1175,8 @@ async function deleteProject(row) {
     clearProjectCache();
     await loadProjects({ forceRefresh: true });
     showToast('업무가 삭제되었습니다.');
-  } catch {
-    showToast('업무 삭제에 실패했습니다.');
+  } catch (err) {
+    showToast(getRowErrorMessage(err, '업무 삭제에 실패했습니다.'));
   }
 }
 
@@ -1778,8 +1783,8 @@ function renderInquiryItem(item, admin, number) {
           <label class="inquiry-reply-form-label">답변 작성</label>
           <textarea class="inquiry-reply-input" rows="3" data-row="${item.row}" placeholder="답변 내용을 입력하세요">${escapeHtml(item.reply || '')}</textarea>
           <div class="inquiry-admin-actions">
-            <button type="button" class="btn btn-primary btn-sm inquiry-reply-btn" data-row="${item.row}">답변 등록</button>
-            <button type="button" class="btn btn-danger btn-sm inquiry-delete-btn" data-row="${item.row}">삭제</button>
+            <button type="button" class="btn btn-primary btn-sm inquiry-reply-btn" data-row="${item.row}" data-date="${escapeHtml(item.date || '')}">답변 등록</button>
+            <button type="button" class="btn btn-danger btn-sm inquiry-delete-btn" data-row="${item.row}" data-date="${escapeHtml(item.date || '')}">삭제</button>
           </div>
         </div>
       </div>`
@@ -1828,7 +1833,7 @@ async function deleteInquiry(btn) {
   const row = btn.dataset.row;
   const rowNum = btn.dataset.row;
   const subject = document.querySelector(`.board-row[data-row="${rowNum}"] .board-subject-text`)?.textContent || '이 문의';
-  if (!confirm(`「${subject}」 문의를 삭제하시겠습니까?\n삭제 후에는 복구할 수 없습니다.`)) {
+  if (!confirm(`「${subject}」 문의를 삭제하시겠습니까?\n게시판에서 삭제되며 「문의백업」 시트에는 남습니다.`)) {
     return;
   }
 
@@ -1842,7 +1847,8 @@ async function deleteInquiry(btn) {
       body: JSON.stringify({
         action: 'delete',
         token: getAdminPassword(),
-        row: Number(row)
+        row: Number(row),
+        date: btn.dataset.date
       })
     });
 
@@ -1854,8 +1860,8 @@ async function deleteInquiry(btn) {
     clearInquiryCache();
     showToast('문의가 삭제되었습니다.');
     loadInquiries({ forceRefresh: true });
-  } catch {
-    showToast('문의 삭제에 실패했습니다.');
+  } catch (err) {
+    showToast(getRowErrorMessage(err, '문의 삭제에 실패했습니다.'));
   } finally {
     btn.disabled = false;
   }
@@ -1894,6 +1900,7 @@ async function submitInquiryReply(btn) {
         action: 'reply',
         token: getAdminPassword(),
         row: Number(row),
+        date: btn.dataset.date,
         reply
       })
     });
@@ -1906,8 +1913,8 @@ async function submitInquiryReply(btn) {
     clearInquiryCache();
     showToast('답변이 등록되었습니다.');
     loadInquiries({ forceRefresh: true });
-  } catch {
-    showToast('답변 등록에 실패했습니다.');
+  } catch (err) {
+    showToast(getRowErrorMessage(err, '답변 등록에 실패했습니다.'));
   } finally {
     btn.disabled = false;
     btn.textContent = '답변 등록';

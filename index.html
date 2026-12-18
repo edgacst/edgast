@@ -6,7 +6,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  <script src="js/https-redirect.js?v=20261217r"></script>
+  <script src="js/https-redirect.js?v=20261218a"></script>
   <script src="js/config.js?v=20261023d"></script>
   <script src="js/analytics.js?v=20260714"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,7 +22,7 @@
   <meta name="google-site-verification" content="JGMlNTP22d89Sy_mz5Pv5wzQ-OMH0wQjVLE">
   <meta name="naver-site-verification" content="b1bb0605aafb649b9c2293b9166dddd93db2fc34">
   <title>홈페이지·웹사이트·앱 개발 | (주)에드가씨에스티 edgacst</title>
-  <link rel="stylesheet" href="css/style.css?v=20261217r">
+  <link rel="stylesheet" href="css/style.css?v=20261218a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -75,126 +75,115 @@
 
   <main>
     <section class="home-hero">
-      <div class="container home-hero-inner">
-        <h1><span>생각만 하던 프로그램,</span> <span>실제로 쓰게 만들어 드립니다</span></h1>
-        <div>
-          <p class="home-hero-desc">홈페이지, 모바일 앱, 업무 프로그램을 맞춤 개발합니다. 결코 비싸지 않게, 만족하실 때까지 함께합니다.</p>
+      <div class="container">
+        <h1>홈페이지와 앱, 업무 프로그램을 만듭니다. <span>직접 서비스를 만들고 운영하는 개발 회사입니다.</span></h1>
+        <div class="home-hero-foot">
+          <p class="home-hero-desc">기획과 디자인, 개발, 배포와 유지보수까지 한 팀이 맡습니다. 아이디어만 있어도 상담할 수 있습니다.</p>
           <div class="home-actions">
             <a href="inquiry.html" class="btn btn-primary">견적 문의하기</a>
-            <a href="portfolio.html" class="btn btn-outline-dark">포트폴리오 보기</a>
+            <a href="portfolio.html" class="home-link">포트폴리오 보기 <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <ul class="showcase" aria-label="직접 만든 서비스">
-      <li>
-        <a href="https://edgauction.com" target="_blank" rel="noopener noreferrer" data-showcase-id="1782044073196">
-          <div class="showcase-shot"><img src="images/edgauction.webp" width="1400" height="670" alt="에드가공매 물건 검색 화면"></div>
-          <p class="showcase-text"><strong>에드가공매</strong> 온비드 공매 물건 검색</p>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.bizgrant.kr" target="_blank" rel="noopener noreferrer" data-showcase-id="1781224806193">
-          <div class="showcase-shot"><img src="images/bizgrant.webp" width="1400" height="670" alt="비즈그랜트 첫 화면"></div>
-          <p class="showcase-text"><strong>비즈그랜트</strong> 우리 회사에 맞는 정부 지원금을 찾아주는 AI 플랫폼</p>
-        </a>
-      </li>
-      <li>
-        <a href="https://venysound.com" target="_blank" rel="noopener noreferrer" data-showcase-id="1780959783814">
-          <div class="showcase-shot"><img src="images/venysound.webp" width="1400" height="670" alt="VenySound 인기 음악 목록 화면"></div>
-          <p class="showcase-text"><strong>VenySound</strong> AI 음악 생성·공유</p>
-        </a>
-      </li>
-    </ul>
-
-    <section class="section home-services">
+    <section class="home-works" aria-labelledby="homeWorksTitle">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">이런 일을 맡아 드립니다</h2>
+        <div class="home-head">
+          <h2 class="home-label" id="homeWorksTitle">직접 운영하는 서비스</h2>
         </div>
+        <ul class="works">
+          <li class="work work-lead">
+            <a href="https://www.bizgrant.kr" target="_blank" rel="noopener noreferrer" data-showcase-id="1781224806193">
+              <div class="work-shot"><img src="images/bizgrant.webp" width="1400" height="670" alt="비즈그랜트 첫 화면"></div>
+              <div class="work-meta">
+                <span class="work-num">01</span>
+                <h3>비즈그랜트</h3>
+                <p>우리 회사에 맞는 정부 지원금을 찾아주는 AI 플랫폼</p>
+                <span class="work-url">bizgrant.kr <span aria-hidden="true">&nearr;</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="work">
+            <a href="https://edgauction.com" target="_blank" rel="noopener noreferrer" data-showcase-id="1782044073196">
+              <div class="work-shot"><img src="images/edgauction.webp" width="1400" height="670" alt="에드가공매 물건 검색 화면" loading="lazy"></div>
+              <div class="work-meta">
+                <span class="work-num">02</span>
+                <h3>에드가공매</h3>
+                <p>온비드 공매 물건 검색</p>
+                <span class="work-url">edgauction.com <span aria-hidden="true">&nearr;</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="work">
+            <a href="https://venysound.com" target="_blank" rel="noopener noreferrer" data-showcase-id="1780959783814">
+              <div class="work-shot"><img src="images/venysound.webp" width="1400" height="670" alt="VenySound 인기 음악 목록 화면" loading="lazy"></div>
+              <div class="work-meta">
+                <span class="work-num">03</span>
+                <h3>VenySound</h3>
+                <p>AI 음악 생성·공유</p>
+                <span class="work-url">venysound.com <span aria-hidden="true">&nearr;</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="home-services" aria-labelledby="homeServicesTitle">
+      <div class="container home-split">
+        <h2 class="home-label" id="homeServicesTitle">하는 일</h2>
         <ul class="service-list">
           <li><a href="business.html#business-02">
             <h3>웹·모바일 개발</h3>
             <p>기업 홈페이지, 관리자 페이지, iOS·Android 앱을 기획부터 배포까지 만듭니다.</p>
-            <span class="service-time">랜딩 2~4주, 앱 2~4개월</span>
+            <span class="service-time">랜딩 2~4주 · 앱 2~4개월</span>
           </a></li>
           <li><a href="business.html#business-03">
             <h3>업무 시스템 · API 연동</h3>
             <p>주문·재고·문의 관리를 자동화하고 결제, 문자, 지도 같은 외부 서비스를 연결합니다.</p>
-            <span class="service-time">단일 연동 1~2주, 시스템 1~2개월</span>
+            <span class="service-time">연동 1~2주 · 시스템 1~2개월</span>
           </a></li>
           <li><a href="business.html#business-01">
             <h3>IT 솔루션</h3>
             <p>서버와 클라우드를 구성하고, 오래된 시스템과 데이터를 새 환경으로 옮깁니다.</p>
-            <span class="service-time">구축 2주~2개월</span>
+            <span class="service-time">2주~2개월</span>
           </a></li>
           <li><a href="business.html#business-04">
             <h3>IT 컨설팅</h3>
             <p>필요한 기능과 순서, 일정, 비용을 개발 전에 함께 정리합니다.</p>
-            <span class="service-time">1회 상담부터 가능</span>
+            <span class="service-time">1회 상담부터</span>
           </a></li>
         </ul>
       </div>
     </section>
 
-    <section class="section home-portfolio hidden" id="homePortfolio">
+    <section class="home-portfolio hidden" id="homePortfolio" aria-labelledby="homePortfolioTitle">
       <div class="container">
-        <div class="home-portfolio-header">
-          <div class="section-header">
-            <h2 class="section-title">최근 작업한 프로젝트</h2>
-            <p class="home-stats" id="homeStats">
-              <span>전체 <strong id="homeStatTotal">-</strong>건</span>
-              <span>완료 <strong id="homeStatDone">-</strong>건</span>
-              <span>진행중 <strong id="homeStatProgress">-</strong>건</span>
-              <span>검수중 <strong id="homeStatReview">-</strong>건</span>
-            </p>
-          </div>
-          <a href="portfolio.html" class="btn btn-outline-dark">전체 보기</a>
+        <div class="home-head">
+          <h2 class="home-label" id="homePortfolioTitle">최근 프로젝트</h2>
+          <p class="home-stats" id="homeStats">
+            <span>전체 <strong id="homeStatTotal">-</strong></span>
+            <span>완료 <strong id="homeStatDone">-</strong></span>
+            <span>진행중 <strong id="homeStatProgress">-</strong></span>
+            <span>검수중 <strong id="homeStatReview">-</strong></span>
+          </p>
+          <a href="portfolio.html" class="home-link">전체 보기 <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="home-portfolio-grid" id="homePortfolioGrid"></div>
       </div>
     </section>
 
-    <section class="section home-process">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">프로젝트는 이렇게 진행됩니다</h2>
-        </div>
-        <ol class="process-steps">
-          <li class="process-step">
-            <span class="process-step-num">1</span>
-            <h3>문의</h3>
-            <p>홈페이지·이메일·전화로 필요한 것을 알려 주세요.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step-num">2</span>
-            <h3>상담</h3>
-            <p>범위, 일정, 비용을 검토해 알맞은 방안을 제안합니다.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step-num">3</span>
-            <h3>개발</h3>
-            <p>단계별로 개발하고 <a href="status.html" class="text-link">업무현황</a>에서 진행률을 공유합니다.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step-num">4</span>
-            <h3>배포</h3>
-            <p>검수 후 오픈과 스토어 배포, 유지보수를 지원합니다.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section home-contact">
-      <div class="container home-contact-inner">
+    <section class="home-contact" aria-labelledby="homeContactTitle">
+      <div class="container home-split">
+        <h2 class="home-label" id="homeContactTitle">문의</h2>
         <div>
-          <h2>어떤 프로그램이 필요하세요?</h2>
-          <p>아이디어만 있어도 괜찮습니다. 영업일 기준 1~2일 안에 답변 드립니다.</p>
-        </div>
-        <div class="home-actions">
-          <a href="inquiry.html" class="btn">견적 문의하기</a>
-          <a href="tel:01084479973" class="btn btn-outline">010-8447-9973</a>
+          <p class="home-contact-lead">만들고 싶은 것이 있다면 편하게 연락 주세요.<br>영업일 기준 1~2일 안에 답변 드립니다.</p>
+          <dl class="home-contact-list">
+            <div><dt>전화</dt><dd><a href="tel:01084479973">010-8447-9973</a></dd></div>
+            <div><dt>이메일</dt><dd><a href="mailto:freecompr@naver.com">freecompr@naver.com</a></dd></div>
+            <div><dt>온라인</dt><dd><a href="inquiry.html">견적 문의 양식 <span aria-hidden="true">&rarr;</span></a></dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -223,7 +212,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261217r"></script>
+  <script src="js/main.js?v=20261218a"></script>
   <script src="js/member-auth.js?v=20261023a"></script>
 </body>
 </html>

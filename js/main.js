@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPortfolioPage();
   initHomePortfolio();
   initHomeStats();
+  initHomeStage();
   initFaqPage();
   initFooterAdmin();
 });
@@ -507,6 +508,35 @@ function renderHomeStats() {
   set('homeStatProgress', counts.progress);
   set('homeStatDone', counts.done);
   set('homeStatReview', counts.review);
+}
+
+function initHomeStage() {
+  const tabs = [...document.querySelectorAll('.stage-tab')];
+  if (!tabs.length) return;
+  const frame = document.getElementById('stageFrame');
+  const url = document.getElementById('stageUrl');
+  const images = [...document.querySelectorAll('.stage-screen img')];
+
+  const show = (index) => {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-pressed', String(active));
+      images[i]?.classList.toggle('is-active', active);
+    });
+    frame.href = tabs[index].dataset.url;
+    url.textContent = tabs[index].dataset.domain;
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      tab.classList.remove('is-active');
+      void tab.offsetWidth; // restart the progress bar on a repeated click
+      show(i);
+    });
+    // The progress bar's animation drives the slideshow; with reduced motion it never ends, so nothing auto-advances.
+    tab.querySelector('.stage-tab-bar')?.addEventListener('animationend', () => show((i + 1) % tabs.length));
+  });
 }
 
 function initFaqPage() {

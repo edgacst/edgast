@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHomePortfolio();
   initHomeStats();
   initHomeStage();
+  initNewYearModal();
   initFaqPage();
   initFooterAdmin();
 });
@@ -537,6 +538,29 @@ function initHomeStage() {
     // The progress bar's animation drives the slideshow; with reduced motion it never ends, so nothing auto-advances.
     tab.querySelector('.stage-tab-bar')?.addEventListener('animationend', () => show((i + 1) % tabs.length));
   });
+}
+
+// shortcut: hard-coded to 2027-01-01..05 KST; delete this and #newYearModal after the 5th.
+function initNewYearModal(now = Date.now()) {
+  const modal = document.getElementById('newYearModal');
+  if (!modal?.showModal) return;
+  const start = Date.parse('2027-01-01T00:00:00+09:00');
+  const end = Date.parse('2027-01-06T00:00:00+09:00');
+  const today = new Date(now + 9 * 3600000).toISOString().slice(0, 10);
+  const skipKey = 'edgacst_newyear_skip';
+  let skipped = false;
+  try { skipped = localStorage.getItem(skipKey) === today; } catch {}
+  if (now < start || now >= end || skipped) return;
+
+  modal.addEventListener('close', () => {
+    if (modal.returnValue === 'today') {
+      try { localStorage.setItem(skipKey, today); } catch {}
+    }
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.close();
+  });
+  setTimeout(() => modal.showModal(), 400);
 }
 
 function initFaqPage() {
